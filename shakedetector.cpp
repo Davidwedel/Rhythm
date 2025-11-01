@@ -92,8 +92,19 @@ void ShakeDetector::handleReading()
 
 void ShakeDetector::calculateBPM()
 {
+    qint64 currentTime = QDateTime::currentMSecsSinceEpoch();
+
+    // Reset to 0 if no shakes for 3 seconds
+    if (!m_shakeTimes.isEmpty() && (currentTime - m_shakeTimes.last()) > 3000) {
+        m_shakeTimes.clear();
+        if (m_bpm != 0) {
+            m_bpm = 0;
+            emit bpmChanged();
+        }
+        return;
+    }
+
     if (m_shakeTimes.size() < 2) {
-        // Need at least 2 shakes to calculate BPM
         if (m_bpm != 0) {
             m_bpm = 0;
             emit bpmChanged();
@@ -102,7 +113,6 @@ void ShakeDetector::calculateBPM()
     }
 
     // Remove shakes older than 10 seconds
-    qint64 currentTime = QDateTime::currentMSecsSinceEpoch();
     while (!m_shakeTimes.isEmpty() && (currentTime - m_shakeTimes.first()) > 10000) {
         m_shakeTimes.removeFirst();
     }
@@ -121,7 +131,7 @@ void ShakeDetector::calculateBPM()
         intervals.append(m_shakeTimes[i] - m_shakeTimes[i - 1]);
     }
 
-    // Calculate median interval (more robust to outliers than average)
+    // Calculate median interval
     std::sort(intervals.begin(), intervals.end());
     double medianIntervalMs;
     int size = intervals.size();
@@ -131,7 +141,7 @@ void ShakeDetector::calculateBPM()
         medianIntervalMs = intervals[size / 2];
     }
 
-    double medianIntervalMin = medianIntervalMs / 60000.0; // Convert to minutes
+    double medianIntervalMin = medianIntervalMs / 60000.0;
 
     int newBpm = qRound(1.0 / medianIntervalMin);
 

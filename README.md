@@ -14,9 +14,10 @@ A Qt/C++ cross-platform mobile application that detects BPM (beats per minute) b
 
 1. The app uses the device's accelerometer to detect shake motions
 2. Each shake is timestamped
-3. The intervals between shakes are analyzed to calculate an average BPM
+3. The intervals between shakes are analyzed to calculate BPM using median interval
 4. BPM is calculated using the most recent shakes (up to 10) within the last 10 seconds
-5. Valid BPM range: 30-300 BPM
+5. BPM resets to 0 if no shakes detected for 3 seconds
+6. Valid BPM range: 30-300 BPM
 
 ## Requirements
 

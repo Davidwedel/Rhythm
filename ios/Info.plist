@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDisplayName</key>
-    <string>Rhythm BPM</string>
+    <string>Rhythm</string>
     <key>CFBundleExecutable</key>
     <string>RhythmBPM</string>
     <key>CFBundleIdentifier</key>
@@ -38,6 +38,8 @@
     </array>
     <key>NSMotionUsageDescription</key>
     <string>This app uses the accelerometer to detect shakes and calculate BPM</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>This app uses the microphone to measure audio levels</string>
     <key>UIStatusBarHidden</key>
     <false/>
     <key>UIViewControllerBasedStatusBarAppearance</key>

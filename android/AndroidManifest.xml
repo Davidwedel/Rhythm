@@ -3,15 +3,15 @@
           package="com.rhythm.bpm">
 
     <!-- Permissions -->
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 
     <!-- Sensor features -->
     <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="true"/>
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
 
-    <application android:label="Rhythm BPM">
+    <application android:label="Rhythm">
         <activity android:name="org.qtproject.qt.android.bindings.QtActivity"
-                  android:label="Rhythm BPM"
+                  android:label="Rhythm"
                   android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -19,11 +19,6 @@
             </intent-filter>
             <meta-data android:name="android.app.lib_name" android:value="RhythmBPM"/>
         </activity>
-
-        <!-- Overlay Service -->
-        <service android:name="com.rhythm.bpm.OverlayService"
-                 android:enabled="true"
-                 android:exported="false"/>
     </application>
 
 </manifest>

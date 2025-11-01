@@ -5,6 +5,7 @@
 
 #include "shakedetector.h"
 #include "audioleveldetector.h"
+#include "frequencyanalyzer.h"
 
 #ifdef Q_OS_ANDROID
 #include <QCoreApplication>
@@ -32,9 +33,11 @@ int main(int argc, char *argv[])
 #endif
 
     AudioLevelDetector audioLevelDetector;
+    FrequencyAnalyzer frequencyAnalyzer;
 
     engine.rootContext()->setContextProperty("shakeDetector", &shakeDetector);
     engine.rootContext()->setContextProperty("audioLevelDetector", &audioLevelDetector);
+    engine.rootContext()->setContextProperty("frequencyAnalyzer", &frequencyAnalyzer);
 
     const QUrl url(QStringLiteral("qrc:/main.qml"));
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,

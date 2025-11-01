@@ -8,11 +8,13 @@ DEFINES += QT_DEPRECATED_WARNINGS
 SOURCES += \
         main.cpp \
         shakedetector.cpp \
-        audioleveldetector.cpp
+        audioleveldetector.cpp \
+        frequencyanalyzer.cpp
 
 HEADERS += \
         shakedetector.h \
-        audioleveldetector.h
+        audioleveldetector.h \
+        frequencyanalyzer.h
 
 RESOURCES += qml.qrc
 

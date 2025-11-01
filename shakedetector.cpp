@@ -21,16 +21,38 @@ ShakeDetector::ShakeDetector(QObject *parent)
 
     loadSettings();
 
-    m_accelerometer->start();
-    m_bpmCalculationTimer->start();
-    qDebug() << "ShakeDetector started";
+    qDebug() << "ShakeDetector created (not started)";
 }
 
 ShakeDetector::~ShakeDetector()
 {
     saveSettings();
+    stop();
+}
+
+void ShakeDetector::start()
+{
+    if (m_accelerometer->isActive())
+        return;
+
+    m_accelerometer->start();
+    m_bpmCalculationTimer->start();
+    qDebug() << "ShakeDetector started";
+}
+
+void ShakeDetector::stop()
+{
+    if (!m_accelerometer->isActive())
+        return;
+
     m_accelerometer->stop();
     m_bpmCalculationTimer->stop();
+    m_shakeTimes.clear();
+    if (m_bpm != 0) {
+        m_bpm = 0;
+        emit bpmChanged();
+    }
+    qDebug() << "ShakeDetector stopped";
 }
 
 void ShakeDetector::setBeatSensitivity(double sensitivity)

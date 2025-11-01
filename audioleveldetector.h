@@ -20,6 +20,9 @@ public:
     double decibels() const { return m_decibels; }
     double level() const { return m_level; }
 
+    Q_INVOKABLE void start();
+    Q_INVOKABLE void stop();
+
 signals:
     void decibelsChanged();
     void levelChanged();

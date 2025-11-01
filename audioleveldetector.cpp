@@ -20,21 +20,39 @@ AudioLevelDetector::AudioLevelDetector(QObject *parent)
     QAudioDevice inputDevice = QMediaDevices::defaultAudioInput();
 
     m_audioSource = new QAudioSource(inputDevice, format, this);
-    m_inputDevice = m_audioSource->start();
 
     m_processTimer->setInterval(50);
     connect(m_processTimer, &QTimer::timeout, this, &AudioLevelDetector::processAudio);
-    m_processTimer->start();
 
-    qDebug() << "AudioLevelDetector started";
+    qDebug() << "AudioLevelDetector created (not started)";
 }
 
 AudioLevelDetector::~AudioLevelDetector()
 {
-    if (m_audioSource) {
-        m_audioSource->stop();
-    }
+    stop();
+}
+
+void AudioLevelDetector::start()
+{
+    if (m_inputDevice)
+        return;
+
+    m_inputDevice = m_audioSource->start();
+    m_processTimer->start();
+    qDebug() << "AudioLevelDetector started";
+}
+
+void AudioLevelDetector::stop()
+{
+    if (!m_inputDevice)
+        return;
+
+    m_audioSource->stop();
     m_processTimer->stop();
+    m_inputDevice = nullptr;
+    m_decibels = 0.0;
+    m_level = 0.0;
+    qDebug() << "AudioLevelDetector stopped";
 }
 
 void AudioLevelDetector::processAudio()

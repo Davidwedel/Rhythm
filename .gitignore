@@ -1,0 +1,59 @@
+# Qt-specific
+*.pro.user
+*.pro.user.*
+*.qm
+.qmake.cache
+.qmake.stash
+*.autosave
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+Makefile*
+*build-*
+
+# Build directories
+build/
+build-*/
+debug/
+release/
+Debug/
+Release/
+
+# C++ artifacts
+*.o
+*.obj
+*.so
+*.a
+*.lib
+*.dll
+*.exe
+*.out
+
+# Android
+*.apk
+*.ap_
+*.dex
+.gradle/
+local.properties
+android-build/
+
+# iOS
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# IDE
+.vscode/
+.idea/
+*.user
+*.suo
+*.ncb
+*.sdf
+*.opensdf
+*.vcxproj.user
+
+# OS
+.DS_Store
+Thumbs.db
+*~

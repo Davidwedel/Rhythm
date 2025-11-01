@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="com.rhythm.bpm">
+
+    <!-- Permissions -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+
+    <!-- Sensor features -->
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="true"/>
+
+    <application android:label="Rhythm BPM">
+        <activity android:name="org.qtproject.qt.android.bindings.QtActivity"
+                  android:label="Rhythm BPM"
+                  android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <meta-data android:name="android.app.lib_name" android:value="RhythmBPM"/>
+        </activity>
+
+        <!-- Overlay Service -->
+        <service android:name="com.rhythm.bpm.OverlayService"
+                 android:enabled="true"
+                 android:exported="false"/>
+    </application>
+
+</manifest>
